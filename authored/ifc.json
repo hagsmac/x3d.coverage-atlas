@@ -1,0 +1,27 @@
+{
+  "about": "IFC (ISO 16739) is a producer lane: it does not render X3D, it is converted INTO X3D. The node list is read live from the converter source (every x3d.<Node>( call). The entity table below is AUTHORED from the converter's own docstrings and code (ifc2x3d v2), 2026-12-14.",
+  "entities": [
+    ["IfcProject / IfcSite / IfcBuilding", "Group (spatial tree, DEF = ifc_<32 hex of GlobalId>)", "exact"],
+    ["IfcBuildingStorey", "Group or a per-storey chunk joined by Inline; Elevation -> MetadataDouble", "exact"],
+    ["IfcProduct (walls, slabs, beams, ...)", "Transform + Shape + IndexedTriangleSet (content-hash DEF/USE dedupe)", "exact"],
+    ["IfcOpeningElement", "skipped (voids already cut by the geometry kernel)", "by design"],
+    ["IfcSpace", "skipped unless --include-spaces", "optional"],
+    ["IfcSurfaceStyleRendering", "PhysicalMaterial (metallic/roughness from SpecularRoughness or exponent); Material with --no-pbr", "approx"],
+    ["IfcPropertySet / IfcElementQuantity", "MetadataSet of MetadataString / MetadataDouble / MetadataInteger / MetadataBoolean", "exact"],
+    ["IfcGloballyUniqueId", "DEF name + MetadataString (raw GUID never a DEF: illegal characters)", "exact"],
+    ["IfcLocalPlacement", "Transform matrix (column-major 4x4 from IfcOpenShell)", "exact"],
+    ["(scene dressing, not IFC)", "DirectionalLight sun with shadows, EnvironmentLight + ComposedCubeMapTexture sky, Background, Viewpoint, NavigationInfo", "added"]
+  ],
+  "gaps": [
+    "No IfcAnnotation / grid / dimension text (Text node) yet",
+    "No IfcDoor / IfcWindow swing animation (would need OrientationInterpolator + TouchSensor)",
+    "No 4D (IfcTask schedules) to TimeSensor-driven Switch",
+    "No IfcStructuralAnalysisModel to the Structures Observatory FEA lane",
+    "No round trip back to IFC: edits flow through the bridge contracts (translate / rename / status) only"
+  ],
+  "sources": [
+    {"label": "ifc2x3d v2 converter (local, not under git)", "path": "~/Projects/x3d/loom/projects/ifc-x3d-studio/ifc2x3d_v2.py"},
+    {"label": "IFC bridge contracts + world-triangle witness", "url": "https://github.com/hagopjay/x3d.onto/tree/claude/project-thread-3mgt8g/tools/loom_ifc_bridge_v1"},
+    {"label": "Loom engineering IFC truss runs", "url": "https://github.com/hagopjay/x3d.loom/tree/main/runs/engineering-ifc-truss-20261128-r2"}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "about": "What the atlas reads and how it grades. Grades: 4 full, 3 partial / approximate, 2 carried or parsed only, 1 known gap or stated lost, 0 none. Change a mapping here, then run `python3 tools/atlas.py refresh`.",
+  "repos": {
+    "blender": {"repo": "hagopjay/x3d-blender-io", "branch": "main"},
+    "wgpu": {"repo": "hagopjay/x3d.wgpu", "branch": "main"},
+    "loom": {"repo": "hagopjay/x3d.loom", "branch": "main"},
+    "nvidia": {"repo": "hagopjay/x3d.nVidia", "branch": "main"},
+    "onto": {"repo": "hagopjay/x3d.onto", "branch": "claude/project-thread-3mgt8g"},
+    "mcp": {"repo": "hagopjay/x3d_mcp", "branch": "main"},
+    "castle": {"repo": "hagopjay/x3d.castle", "branch": "claude/project-thread-ngzu5d"}
+  },
+  "lanes": [
+    {"id": "blender", "letter": "A", "name": "Blender", "sub": "x3d-blender-io importer / exporter", "core": true, "repo": "blender", "mode": "live",
+     "grades": {"builds": 4, "graph": 3, "structural": 3, "carries": 2, "reported": 1, "none": 0, "unprobed": null}},
+    {"id": "babylon", "letter": "C", "name": "Babylon.js", "sub": "x3d.loom Babylon bridge", "core": true, "repo": "loom", "mode": "live",
+     "grades": {"bridged": 4, "base": 3, "gap": 1, "ext41": 0, "none": 0}},
+    {"id": "three", "letter": "D", "name": "three.js", "sub": "x3d.loom three.js bridge", "core": true, "repo": "loom", "mode": "live",
+     "grades": {"drawn": 4, "reader-checked": 3, "reader": 2, "upstream": 2, "ext41": 0, "none": 0}},
+    {"id": "wgpu", "letter": "E", "name": "x3d.wgpu", "sub": "Rust / WebGPU renderer: static claim from static_support(), not render-verified", "core": true, "repo": "wgpu", "mode": "live",
+     "grades": {"drawn": 4, "approximated": 3, "conditional": 3, "silent": 3, "skipped": 0},
+     "logic_sha": "bddde6205a93"},
+    {"id": "usd", "letter": "F", "name": "OpenUSD", "sub": "x3d.nVidia mapping + usdconf receipts", "core": true, "repo": "nvidia", "mode": "live",
+     "grades": {"measured": 4, "specified": 2, "measured-fail": 1, "lost": 1, "out of Phase 1": 1, "unmapped": 0}},
+    {"id": "gltf", "letter": "G", "name": "glTF 2.0 core", "sub": "authored static map", "core": true, "mode": "authored",
+     "grades": {"exact": 4, "approx": 3, "ext": 1, "none": 0}},
+    {"id": "khr", "letter": "H", "name": "KHR extensions", "sub": "interactivity map (loom) + authored extension map", "core": true, "repo": "loom", "mode": "live+authored",
+     "grades": {"exact": 4, "pointer": 3, "approximate": 2, "ratified": 3, "draft": 2, "vendor": 1, "none": 0}},
+    {"id": "ifc", "letter": "I", "name": "IFC", "sub": "producer: ifc2x3d v2 -> X3D", "core": true, "producer": true, "mode": "live-local",
+     "grades": {"emitted": 4, "not emitted": 0}},
+    {"id": "castle", "letter": "J", "name": "Castle", "sub": "Castle Game Engine (snapshot)", "core": false, "repo": "castle", "mode": "snapshot",
+     "grades": {"native": 4, "parse-only": 2, "missing": 0}},
+    {"id": "unity", "letter": "K", "name": "Unity", "sub": "Unity lane (snapshot)", "core": false, "mode": "snapshot",
+     "grades": {"drawn": 4, "gap": 0}},
+    {"id": "mcp", "letter": "L", "name": "x3d_mcp", "sub": "validator rules (snapshot)", "core": false, "repo": "mcp", "mode": "snapshot",
+     "grades": {"built+val": 4, "val": 3, "xsd": 2}}
+  ],
+  "omitted": "B (X_ITE) and X3DOM are intentionally left out of this atlas.",
+  "ifc_local": "~/Projects/x3d/loom/projects/ifc-x3d-studio/ifc2x3d_v2.py"
+}

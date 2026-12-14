@@ -1,0 +1,17 @@
+{
+  "about": "Formats and engines the X3D work touches but that have no per-node lane yet. AUTHORED 2026-12-14. Promote one to a lane by adding a source adapter in tools/atlas.py.",
+  "items": [
+    {"name": "Castle Game Engine", "state": "snapshot lane", "why": "Native X3D engine; graded per node in the 2026-12-06 bundle (native / parse-only / missing).", "url": "https://github.com/hagopjay/x3d.castle/tree/claude/project-thread-ngzu5d"},
+    {"name": "Unity", "state": "snapshot lane", "why": "29 nodes drawn by the Unity lane in the 2026-12-06 bundle; no live source.", "url": ""},
+    {"name": "x3d_mcp validator", "state": "snapshot lane", "why": "Authoring-side coverage: which nodes have semantic validation rules, not rendering.", "url": "https://github.com/hagopjay/x3d_mcp"},
+    {"name": "PlayCanvas", "state": "glTF only", "why": "Loads the loom glTF variants (all ok in gltfMatrix); no X3D bridge yet.", "url": "https://github.com/hagopjay/x3d.loom/tree/main/formats/gltf"},
+    {"name": "MuJoCo (MJCF)", "state": "bridge exists", "why": "x3d.physics/mujoco-bridge maps RigidBodyPhysics nodes; would make a physics lane.", "url": "https://github.com/hagopjay/x3d.loom/tree/main/x3d.physics/mujoco-bridge"},
+    {"name": "PhysX", "state": "bridge exists", "why": "x3d.physics/physx-bridge has src/bridge/mapping.ts with tests: the easiest next live lane.", "url": "https://github.com/hagopjay/x3d.loom/blob/main/x3d.physics/physx-bridge/src/bridge/mapping.ts"},
+    {"name": "VRML97 / Classic VRML encoding", "state": "not surveyed", "why": "Legacy content; most 3.x nodes have VRML97 ancestors. Worth a lane for archive conversion.", "url": ""},
+    {"name": "OBJ / STL / PLY / 3MF", "state": "not surveyed", "why": "Geometry-only interchange: covers Shape + IndexedFaceSet family only; PLY also carries 3DGS splats.", "url": ""},
+    {"name": "3D Tiles / CityGML", "state": "not surveyed", "why": "Natural target for Geospatial (GeoLOD, GeoElevationGrid) and IFC site context.", "url": ""},
+    {"name": "MaterialX", "state": "not surveyed", "why": "USD's material language; would grade Shaders and PhysicalMaterial more finely than UsdPreviewSurface.", "url": ""},
+    {"name": "FBX / Alembic", "state": "not surveyed", "why": "Animation-heavy DCC interchange (HAnim, interpolators).", "url": ""},
+    {"name": "WebXR / OpenXR", "state": "not surveyed", "why": "Navigation and sensor nodes in immersive sessions.", "url": ""}
+  ]
+}

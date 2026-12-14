@@ -1,0 +1,31 @@
+{
+ "file": "~/Projects/x3d/loom/projects/ifc-x3d-studio/ifc2x3d_v2.py",
+ "sha256": "8d76afa18eb73dab",
+ "read": "2026-12-14",
+ "nodes": [
+  "Appearance",
+  "Background",
+  "Box",
+  "ComposedCubeMapTexture",
+  "Coordinate",
+  "DirectionalLight",
+  "EnvironmentLight",
+  "Group",
+  "ImageTexture",
+  "IndexedTriangleSet",
+  "Inline",
+  "Material",
+  "MetadataBoolean",
+  "MetadataDouble",
+  "MetadataInteger",
+  "MetadataSet",
+  "MetadataString",
+  "NavigationInfo",
+  "Normal",
+  "PhysicalMaterial",
+  "Shape",
+  "Transform",
+  "Viewpoint",
+  "WorldInfo"
+ ]
+}
