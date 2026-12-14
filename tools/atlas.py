@@ -626,7 +626,10 @@ def refresh():
     point = {'date': atlas['generated'][:10], 'run': atlas['generated'],
              'sources': {s['repo']: s.get('short') for s in sources},
              'lanes': {l: {'score': summ[l]['score'], 'covered': summ[l]['covered'], 'known': summ[l]['known']} for l in summ}}
-    hist.append(point)
+    if hist and hist[-1]['date'] == point['date'] and hist[-1].get('run') != 'bundle snapshot':
+        hist[-1] = point   # one point per day: a same-day re-run replaces the earlier one
+    else:
+        hist.append(point)
     atlas['history'] = hist
     changes = diff(prev, atlas) if prev else []
     atlas['changes'] = changes
